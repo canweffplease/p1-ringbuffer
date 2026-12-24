@@ -44,9 +44,7 @@ int rb_pop(int *val, rb *ringbuff) { // give the int val as a pointer?
     if (ringbuff->size == 0) return -1;
     int value = ringbuff->arr[ringbuff->head];
     ringbuff->head += 1;
-    if (ringbuff->head == ringbuff->cap) {
-        ringbuff->head = 0;
-    }
+    ringbuff->head &= ringbuff->cap - 1;
     ringbuff->size -= 1;
     *val = value; // return val
     return 0; // return code
