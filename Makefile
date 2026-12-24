@@ -4,7 +4,7 @@ output: rbuff.o main.o
 main.o: main.c rbuff.h
 	gcc -c -g -Wall -Wextra main.c -o main.o
 
-util.o: rbuff.c rbuff.h
+rbuff.o: rbuff.c rbuff.h
 	gcc -c -g -Wall -Wextra rbuff.c -o rbuff.o
 
 clean:
